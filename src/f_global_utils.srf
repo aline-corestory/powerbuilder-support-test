@@ -1,0 +1,149 @@
+$PBExportHeader$f_global_utils.srf
+global type f_global_utils from function_object
+end type
+
+forward prototypes
+global function string gf_trim_all (string as_input)
+global function boolean gf_is_numeric (string as_value)
+global function string gf_encrypt_password (string as_password)
+global function datetime gf_to_server_time (datetime adt_local)
+global function string gf_format_currency (decimal adec_amount)
+global function boolean gf_valid_email (string as_email)
+global function string gf_null_to_empty (string as_value)
+end prototypes
+
+global function string gf_trim_all (string as_input);
+  // Remove all leading, trailing, and extra internal whitespace
+  string ls_result
+  integer li_i, li_len
+  boolean lb_last_was_space
+
+  ls_result = ""
+  lb_last_was_space = true
+  li_len = Len(Trim(as_input))
+  as_input = Trim(as_input)
+
+  FOR li_i = 1 TO li_len
+    string ls_char
+    ls_char = Mid(as_input, li_i, 1)
+    IF ls_char = " " OR ls_char = "~t" THEN
+      IF NOT lb_last_was_space THEN
+        ls_result += " "
+      END IF
+      lb_last_was_space = true
+    ELSE
+      ls_result += ls_char
+      lb_last_was_space = false
+    END IF
+  NEXT
+
+  RETURN Trim(ls_result)
+end function
+
+global function boolean gf_is_numeric (string as_value);
+  // Check if string represents a valid number
+  integer li_i, li_len, li_dot_count
+  string ls_char
+
+  as_value = Trim(as_value)
+  li_len = Len(as_value)
+  li_dot_count = 0
+
+  IF li_len = 0 THEN RETURN false
+
+  FOR li_i = 1 TO li_len
+    ls_char = Mid(as_value, li_i, 1)
+    CHOOSE CASE ls_char
+      CASE "-", "+"
+        IF li_i > 1 THEN RETURN false
+      CASE "."
+        li_dot_count ++
+        IF li_dot_count > 1 THEN RETURN false
+      CASE "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"
+        // Valid digit
+      CASE ELSE
+        RETURN false
+    END CHOOSE
+  NEXT
+
+  RETURN true
+end function
+
+global function string gf_encrypt_password (string as_password);
+  // Simple hash function for password storage
+  // NOTE: In production, use a proper cryptographic library
+  long ll_hash
+  integer li_i, li_len
+
+  ll_hash = 5381
+  li_len = Len(as_password)
+
+  FOR li_i = 1 TO li_len
+    ll_hash = ll_hash * 33 + Asc(Mid(as_password, li_i, 1))
+  NEXT
+
+  RETURN String(ll_hash)
+end function
+
+global function datetime gf_to_server_time (datetime adt_local);
+  // Convert local time to server time (UTC)
+  // Assumes server runs in UTC
+  integer li_offset
+  time lt_adjusted
+  date ld_date
+
+  // Get UTC offset from registry or config (simplified)
+  li_offset = Integer(ProfileString("persondemo.ini", "TimeZone", "UTCOffset", "-5"))
+
+  ld_date = Date(adt_local)
+  lt_adjusted = Time(adt_local)
+
+  // Adjust hours
+  lt_adjusted = RelativeTime(lt_adjusted, li_offset * -3600)
+
+  RETURN DateTime(ld_date, lt_adjusted)
+end function
+
+global function string gf_format_currency (decimal adec_amount);
+  // Format a decimal value as US currency
+  string ls_formatted
+  ls_formatted = "$" + String(adec_amount, "#,##0.00")
+  IF adec_amount < 0 THEN
+    ls_formatted = "(" + "$" + String(Abs(adec_amount), "#,##0.00") + ")"
+  END IF
+  RETURN ls_formatted
+end function
+
+global function boolean gf_valid_email (string as_email);
+  // Validate email format
+  integer li_at_pos, li_dot_pos, li_len
+
+  as_email = Trim(as_email)
+  li_len = Len(as_email)
+
+  IF li_len < 5 THEN RETURN false
+
+  li_at_pos = Pos(as_email, "@")
+  IF li_at_pos < 2 THEN RETURN false
+  IF li_at_pos >= li_len - 2 THEN RETURN false
+
+  // Check for dot after @
+  li_dot_pos = Pos(as_email, ".", li_at_pos)
+  IF li_dot_pos = 0 THEN RETURN false
+  IF li_dot_pos = li_at_pos + 1 THEN RETURN false
+  IF li_dot_pos = li_len THEN RETURN false
+
+  // No spaces allowed
+  IF Pos(as_email, " ") > 0 THEN RETURN false
+
+  RETURN true
+end function
+
+global function string gf_null_to_empty (string as_value);
+  // Convert null string to empty string
+  IF IsNull(as_value) THEN
+    RETURN ""
+  ELSE
+    RETURN as_value
+  END IF
+end function

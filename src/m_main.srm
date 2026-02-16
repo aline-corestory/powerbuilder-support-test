@@ -1,0 +1,162 @@
+$PBExportHeader$m_main.srm
+forward
+global type m_main from menu
+end type
+type m_file from menu within m_main
+end type
+type m_file_new from menu within m_file
+end type
+type m_file_open from menu within m_file
+end type
+type m_file_save from menu within m_file
+end type
+type m_file_separator1 from menu within m_file
+end type
+type m_file_print from menu within m_file
+end type
+type m_file_separator2 from menu within m_file
+end type
+type m_file_exit from menu within m_file
+end type
+type m_edit from menu within m_main
+end type
+type m_edit_search from menu within m_edit
+end type
+type m_edit_refresh from menu within m_edit
+end type
+type m_help from menu within m_main
+end type
+type m_help_about from menu within m_help
+end type
+end forward
+
+global type m_main from menu
+m_file m_file
+m_edit m_edit
+m_help m_help
+end type
+global m_main m_main
+
+type m_file from menu within m_main
+m_file_new m_file_new
+m_file_open m_file_open
+m_file_save m_file_save
+m_file_separator1 m_file_separator1
+m_file_print m_file_print
+m_file_separator2 m_file_separator2
+m_file_exit m_file_exit
+string text = "&File"
+end type
+
+type m_file_new from menu within m_file
+string text = "&New Person"
+string microhelp = "Add a new person record"
+string shortcutkey = "Ctrl+N"
+end type
+
+event clicked;
+  w_main lw_main
+  lw_main = w_main
+  lw_main.cb_add.TriggerEvent(Clicked!)
+end event
+
+type m_file_open from menu within m_file
+string text = "&Open Details..."
+string microhelp = "Open person details"
+string shortcutkey = "Ctrl+O"
+end type
+
+event clicked;
+  OpenWithParm(w_person_detail, 0)
+end event
+
+type m_file_save from menu within m_file
+string text = "&Save"
+string microhelp = "Save current changes"
+string shortcutkey = "Ctrl+S"
+end type
+
+event clicked;
+  w_main lw_main
+  lw_main = w_main
+  lw_main.cb_save.TriggerEvent(Clicked!)
+end event
+
+type m_file_separator1 from menu within m_file
+string text = "-"
+end type
+
+type m_file_print from menu within m_file
+string text = "&Print List..."
+string microhelp = "Print the person list"
+string shortcutkey = "Ctrl+P"
+end type
+
+event clicked;
+  w_main lw_main
+  lw_main = w_main
+  lw_main.dw_personlist.Print()
+end event
+
+type m_file_separator2 from menu within m_file
+string text = "-"
+end type
+
+type m_file_exit from menu within m_file
+string text = "E&xit"
+string microhelp = "Exit the application"
+string shortcutkey = "Alt+F4"
+end type
+
+event clicked;
+  Close(w_main)
+end event
+
+type m_edit from menu within m_main
+m_edit_search m_edit_search
+m_edit_refresh m_edit_refresh
+string text = "&Edit"
+end type
+
+type m_edit_search from menu within m_edit
+string text = "&Search..."
+string microhelp = "Search for a person"
+string shortcutkey = "Ctrl+F"
+end type
+
+event clicked;
+  w_main lw_main
+  lw_main = w_main
+  lw_main.sle_search.SetFocus()
+end event
+
+type m_edit_refresh from menu within m_edit
+string text = "&Refresh"
+string microhelp = "Refresh the person list"
+string shortcutkey = "F5"
+end type
+
+event clicked;
+  w_main lw_main
+  lw_main = w_main
+  lw_main.wf_refresh_list()
+end event
+
+type m_help from menu within m_main
+m_help_about m_help_about
+string text = "&Help"
+end type
+
+type m_help_about from menu within m_help
+string text = "&About PersonDemo..."
+string microhelp = "About this application"
+end type
+
+event clicked;
+  MessageBox("About PersonDemo", &
+    "PersonDemo Application v3.0~r~n~r~n" + &
+    "A sample PowerBuilder application for~r~n" + &
+    "person management and demonstration.~r~n~r~n" + &
+    "Built with PowerBuilder 2019 R3", &
+    Information!)
+end event

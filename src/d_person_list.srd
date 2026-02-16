@@ -1,0 +1,40 @@
+$PBExportHeader$d_person_list.srd
+release 19;
+datawindow(units=0 timer_interval=0 color=67108864 processing=0 HTMLDW=no print.documentname="" print.copies=1 )
+header(height=100 color=67108864 )
+summary(height=0 color=67108864 )
+footer(height=76 color=67108864 )
+detail(height=76 color=67108864 )
+table(column=(type=long updatewhereclause=yes name=person_id dbname="person.person_id" )
+ column=(type=char(50) updatewhereclause=yes name=first_name dbname="person.first_name" )
+ column=(type=char(50) updatewhereclause=yes name=last_name dbname="person.last_name" )
+ column=(type=char(100) updatewhereclause=yes name=email dbname="person.email" )
+ column=(type=char(20) updatewhereclause=yes name=phone dbname="person.phone" )
+ column=(type=date updatewhereclause=yes name=date_of_birth dbname="person.date_of_birth" )
+ column=(type=char(1) updatewhereclause=yes name=active_flag dbname="person.active_flag" )
+ column=(type=date updatewhereclause=yes name=created_date dbname="person.created_date" )
+ retrieve="SELECT person.person_id,
+       person.first_name,
+       person.last_name,
+       person.email,
+       person.phone,
+       person.date_of_birth,
+       person.active_flag,
+       person.created_date
+  FROM person
+ WHERE person.active_flag = 'Y'
+ ORDER BY person.last_name, person.first_name" arguments=(("as_search" type=string))
+ update="person" updatewhere=1 updatekeyinplace=no )
+text(band=header alignment="0" text="ID" border="0" color="0" x="14" y="4" height="76" width="275" name=h_person_id font.face="Arial" font.height="-10" font.weight="700" )
+text(band=header alignment="0" text="First Name" border="0" color="0" x="300" y="4" height="76" width="550" name=h_first_name font.face="Arial" font.height="-10" font.weight="700" )
+text(band=header alignment="0" text="Last Name" border="0" color="0" x="865" y="4" height="76" width="550" name=h_last_name font.face="Arial" font.height="-10" font.weight="700" )
+text(band=header alignment="0" text="Email" border="0" color="0" x="1430" y="4" height="76" width="750" name=h_email font.face="Arial" font.height="-10" font.weight="700" )
+text(band=header alignment="0" text="Phone" border="0" color="0" x="2200" y="4" height="76" width="450" name=h_phone font.face="Arial" font.height="-10" font.weight="700" )
+text(band=header alignment="0" text="DOB" border="0" color="0" x="2670" y="4" height="76" width="350" name=h_dob font.face="Arial" font.height="-10" font.weight="700" )
+column(band=detail id=1 alignment="1" tabsequence=10 border="0" color="0" x="14" y="0" height="76" width="275" format="[general]" name=person_id edit.limit=0 edit.case=any )
+column(band=detail id=2 alignment="0" tabsequence=20 border="0" color="0" x="300" y="0" height="76" width="550" name=first_name edit.limit=50 edit.case=any )
+column(band=detail id=3 alignment="0" tabsequence=30 border="0" color="0" x="865" y="0" height="76" width="550" name=last_name edit.limit=50 edit.case=any )
+column(band=detail id=4 alignment="0" tabsequence=40 border="0" color="0" x="1430" y="0" height="76" width="750" name=email edit.limit=100 edit.case=any )
+column(band=detail id=5 alignment="0" tabsequence=50 border="0" color="0" x="2200" y="0" height="76" width="450" name=phone edit.limit=20 edit.case=any editmask="(###) ###-####" )
+column(band=detail id=6 alignment="1" tabsequence=60 border="0" color="0" x="2670" y="0" height="76" width="350" name=date_of_birth format="mm/dd/yyyy" )
+compute(band=footer alignment="2" expression="'Total: ' + string(rowcount())" border="0" color="0" x="14" y="4" height="60" width="600" name=comp_total font.face="Arial" font.height="-10" font.weight="700" )

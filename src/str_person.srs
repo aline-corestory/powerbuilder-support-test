@@ -1,0 +1,47 @@
+$PBExportHeader$str_person.srs
+global type str_person from structure
+  long     person_id
+  string   first_name
+  string   last_name
+  string   email
+  string   phone
+  date     date_of_birth
+  string   street_address
+  string   city
+  string   state_code
+  string   zip_code
+  string   active_flag
+  date     created_date
+  date     modified_date
+end type
+
+global type str_address from structure
+  string   street_line1
+  string   street_line2
+  string   city
+  string   state_code
+  string   zip_code
+  string   country
+end type
+
+global type str_search_criteria from structure
+  string   first_name
+  string   last_name
+  string   email
+  string   city
+  string   state_code
+  date     dob_from
+  date     dob_to
+  boolean  active_only
+end type
+
+global type str_app_config from structure
+  string   db_server
+  string   db_name
+  string   db_user
+  string   app_title
+  integer  session_timeout
+  boolean  debug_mode
+  string   log_path
+  string   report_path
+end type

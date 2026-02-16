@@ -1,0 +1,23 @@
+$PBExportHeader$persondemo.srj
+Save Format v3.0(19)
+@begin Projects
+ "persondemo.srj";
+@end;
+@begin PropertyInfo
+ 0,1 "Project";
+@end;
+Type "PowerBuilder Application"
+Target "persondemo.pbt"
+Library "persondemo.pbl"
+ExecutableName "persondemo.exe"
+ExecutableType "Application"
+ExecutableVersion "3.0.0.0"
+ProductName "PersonDemo"
+CompanyName "Crowdbotics"
+Description "Person Management Demo Application"
+Copyright "Copyright (c) 2024"
+FileVersion "3.0.0.0"
+ProductVersion "3.0.0.0"
+Icon "resources/app_icon.ico"
+MachineCode false
+PBDFlags 0

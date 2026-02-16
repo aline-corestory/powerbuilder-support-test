@@ -1,0 +1,44 @@
+$PBExportHeader$d_person_detail.srd
+release 19;
+datawindow(units=0 timer_interval=0 color=67108864 processing=0 HTMLDW=no print.documentname="" print.copies=1 )
+header(height=0 color=67108864 )
+summary(height=0 color=67108864 )
+footer(height=0 color=67108864 )
+detail(height=700 color=67108864 )
+table(column=(type=long updatewhereclause=yes key=yes name=person_id dbname="person.person_id" )
+ column=(type=char(50) updatewhereclause=yes name=first_name dbname="person.first_name" )
+ column=(type=char(50) updatewhereclause=yes name=last_name dbname="person.last_name" )
+ column=(type=char(100) updatewhereclause=yes name=email dbname="person.email" )
+ column=(type=char(20) updatewhereclause=yes name=phone dbname="person.phone" )
+ column=(type=date updatewhereclause=yes name=date_of_birth dbname="person.date_of_birth" )
+ column=(type=char(200) updatewhereclause=yes name=street_address dbname="person.street_address" )
+ column=(type=char(100) updatewhereclause=yes name=city dbname="person.city" )
+ column=(type=char(2) updatewhereclause=yes name=state_code dbname="person.state_code" )
+ column=(type=char(10) updatewhereclause=yes name=zip_code dbname="person.zip_code" )
+ column=(type=char(500) updatewhereclause=yes name=notes dbname="person.notes" )
+ retrieve="SELECT person.person_id,
+       person.first_name,
+       person.last_name,
+       person.email,
+       person.phone,
+       person.date_of_birth,
+       person.street_address,
+       person.city,
+       person.state_code,
+       person.zip_code,
+       person.notes
+  FROM person
+ WHERE person.person_id = :al_person_id" arguments=(("al_person_id" type=long))
+ update="person" updatewhere=1 updatekeyinplace=no )
+text(band=detail alignment="2" text="First Name:" border="0" color="0" x="14" y="4" height="76" width="400" name=t_first font.face="Arial" font.height="-10" font.weight="700" )
+column(band=detail id=2 alignment="0" tabsequence=10 border="5" color="0" x="430" y="4" height="76" width="800" name=first_name edit.limit=50 )
+text(band=detail alignment="2" text="Last Name:" border="0" color="0" x="1280" y="4" height="76" width="400" name=t_last font.face="Arial" font.height="-10" font.weight="700" )
+column(band=detail id=3 alignment="0" tabsequence=20 border="5" color="0" x="1700" y="4" height="76" width="800" name=last_name edit.limit=50 )
+text(band=detail alignment="2" text="Email:" border="0" color="0" x="14" y="100" height="76" width="400" name=t_email font.face="Arial" font.height="-10" font.weight="700" )
+column(band=detail id=4 alignment="0" tabsequence=30 border="5" color="0" x="430" y="100" height="76" width="1200" name=email edit.limit=100 )
+text(band=detail alignment="2" text="Phone:" border="0" color="0" x="14" y="200" height="76" width="400" name=t_phone font.face="Arial" font.height="-10" font.weight="700" )
+column(band=detail id=5 alignment="0" tabsequence=40 border="5" color="0" x="430" y="200" height="76" width="600" name=phone editmask="(###) ###-####" )
+text(band=detail alignment="2" text="DOB:" border="0" color="0" x="1100" y="200" height="76" width="400" name=t_dob font.face="Arial" font.height="-10" font.weight="700" )
+column(band=detail id=6 alignment="0" tabsequence=50 border="5" color="0" x="1520" y="200" height="76" width="500" name=date_of_birth format="mm/dd/yyyy" )
+text(band=detail alignment="2" text="Notes:" border="0" color="0" x="14" y="320" height="76" width="400" name=t_notes font.face="Arial" font.height="-10" font.weight="700" )
+column(band=detail id=11 alignment="0" tabsequence=60 border="5" color="0" x="430" y="320" height="300" width="2070" name=notes edit.limit=500 )
